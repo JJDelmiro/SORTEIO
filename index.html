@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorteio da Rifa — Comunidade Santa Brígida da Suécia e Santa Rosa de Lima</title>
+  <link rel="icon" href="logo-comunidade.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="topo">
+    <div class="topo__conteudo">
+      <div class="logo-moldura" id="logoMoldura">
+        <!-- Para trocar a logo, substitua o arquivo logo-comunidade.png nesta pasta -->
+        <img id="logo" src="logo-comunidade.png"
+             alt="Logo da Comunidade Santa Brígida da Suécia e Santa Rosa de Lima">
+        <span class="logo-moldura__reserva" aria-hidden="true">✝</span>
+      </div>
+      <div class="topo__texto">
+        <p class="topo__sobre">Sorteio da Rifa</p>
+        <h1>COMUNIDADE SANTA BRÍGIDA DA SUÉCIA E SANTA ROSA DE LIMA</h1>
+        <p class="topo__lema">Rifa com 450 números · 18 cartelas de 25 números</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" aria-label="Seções do site">
+    <a href="#painel">Painel</a>
+    <a href="#cadastro">Cadastro de vendas</a>
+    <a href="#sorteio">Sorteio</a>
+    <a href="#historico">Histórico</a>
+    <a href="#reset">Reiniciar</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===================== PAINEL ===================== -->
+    <section id="painel" class="secao">
+      <h2>Painel de controle</h2>
+
+      <div class="cards-resumo">
+        <div class="resumo resumo--total">
+          <span class="resumo__valor" id="statTotal">450</span>
+          <span class="resumo__rotulo">Total de números da rifa</span>
+        </div>
+        <div class="resumo resumo--vendido">
+          <span class="resumo__valor" id="statVendidos">0</span>
+          <span class="resumo__rotulo">Números vendidos</span>
+        </div>
+        <div class="resumo resumo--livre">
+          <span class="resumo__valor" id="statNaoVendidos">450</span>
+          <span class="resumo__rotulo">Números não vendidos</span>
+        </div>
+        <div class="resumo resumo--vendido">
+          <span class="resumo__valor" id="statDisponiveis">0</span>
+          <span class="resumo__rotulo">Disponíveis para sorteio</span>
+        </div>
+        <div class="resumo resumo--sorteado">
+          <span class="resumo__valor" id="statSorteados">0</span>
+          <span class="resumo__rotulo">Já sorteados</span>
+        </div>
+      </div>
+
+      <ul class="legenda" aria-label="Legenda de cores">
+        <li><span class="amostra amostra--vendido"></span> Vendido e disponível para sorteio</li>
+        <li><span class="amostra amostra--livre"></span> Não vendido (fora do sorteio)</li>
+        <li><span class="amostra amostra--sorteado"></span> Já sorteado</li>
+      </ul>
+
+      <h3>Situação das 18 cartelas</h3>
+      <p class="ajuda">Toque em uma cartela para ir direto ao seu cadastro.</p>
+      <div class="visao-cartelas" id="visaoCartelas"></div>
+    </section>
+
+    <!-- ===================== CADASTRO ===================== -->
+    <section id="cadastro" class="secao bloqueavel">
+      <h2>Cadastro dos números vendidos</h2>
+      <p class="ajuda">
+        Só os números cadastrados como vendidos participam do sorteio.
+        Você pode marcar uma cartela inteira, tocar nos números individualmente
+        ou digitar uma lista de números.
+      </p>
+
+      <div class="caixa">
+        <h3>Cadastro rápido por lista</h3>
+        <p class="ajuda">Digite números de 1 a 450, separados por vírgulas ou espaços. Exemplo: <code>1, 2, 5, 8, 10, 15, 20</code></p>
+        <form id="formGlobal" class="linha-form" autocomplete="off">
+          <label for="campoGlobal" class="sr-only">Números vendidos</label>
+          <input type="text" id="campoGlobal" placeholder="Ex.: 1, 2, 5, 8, 10, 15, 20" inputmode="text">
+          <button type="submit" class="btn btn--primario">Cadastrar como vendidos</button>
+          <button type="button" class="btn btn--contorno" id="btnRemoverLista">Remover das vendas</button>
+        </form>
+        <p class="feedback" id="feedbackGlobal" role="status" aria-live="polite"></p>
+      </div>
+
+      <h3>Cartelas</h3>
+      <p class="ajuda">Toque em um número para marcá-lo como vendido (ou para desmarcá-lo).</p>
+      <div class="grade-cartelas" id="gradeCartelas"></div>
+    </section>
+
+    <!-- ===================== SORTEIO ===================== -->
+    <section id="sorteio" class="secao">
+      <h2>Sorteio</h2>
+
+      <div class="controles-sorteio bloqueavel">
+        <div class="campo">
+          <label for="qtdGanhadores">Quantidade de ganhadores</label>
+          <select id="qtdGanhadores">
+            <option value="1">1 ganhador</option>
+            <option value="2">2 ganhadores</option>
+            <option value="3">3 ganhadores</option>
+          </select>
+        </div>
+        <p class="info-sorteio" id="infoSorteio"></p>
+      </div>
+
+      <div class="palco" id="palco" aria-live="polite">
+        <p class="palco__rotulo" id="palcoRotulo">Pronto para o sorteio</p>
+        <div class="palco__numero" id="palcoNumero">?</div>
+        <p class="palco__cartela" id="palcoCartela">&nbsp;</p>
+        <p class="palco__parabens" id="palcoParabens"></p>
+      </div>
+
+      <div class="centro">
+        <button type="button" class="btn btn--grande btn--vinho" id="btnSortear">REALIZAR SORTEIO</button>
+      </div>
+      <p class="feedback feedback--sorteio" id="msgSorteio" role="status" aria-live="polite"></p>
+
+      <div id="resultadosRodada" class="resultados" aria-label="Ganhadores do sorteio atual"></div>
+    </section>
+
+    <!-- ===================== HISTÓRICO ===================== -->
+    <section id="historico" class="secao">
+      <h2>Histórico dos sorteios</h2>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Sorteio</th>
+              <th>Ganhador</th>
+              <th>Número sorteado</th>
+              <th>Cartela</th>
+              <th>Data e horário</th>
+            </tr>
+          </thead>
+          <tbody id="corpoHistorico"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== RESET ===================== -->
+    <section id="reset" class="secao bloqueavel">
+      <h2>Reiniciar</h2>
+      <p class="ajuda">Atenção: estas duas operações são diferentes. Leia com cuidado antes de usar.</p>
+
+      <div class="duas-colunas">
+        <div class="caixa caixa--aviso">
+          <h3>Resetar sorteios</h3>
+          <ul>
+            <li>Libera novamente todos os números sorteados;</li>
+            <li>Limpa o histórico dos sorteios;</li>
+            <li><strong>Mantém</strong> o cadastro dos números vendidos.</li>
+          </ul>
+          <p class="ajuda">Use para fazer novos testes.</p>
+          <button type="button" class="btn btn--ouro" id="btnResetSorteios">RESETAR SORTEIOS</button>
+        </div>
+
+        <div class="caixa caixa--perigo">
+          <h3>Limpar dados da rifa</h3>
+          <ul>
+            <li>Apaga <strong>todos</strong> os números vendidos;</li>
+            <li>Restaura as 18 cartelas ao estado inicial;</li>
+            <li>Apaga o histórico e volta a 1 ganhador.</li>
+          </ul>
+          <p class="ajuda">Use apenas para começar uma rifa do zero.</p>
+          <button type="button" class="btn btn--perigo" id="btnLimparTudo">LIMPAR DADOS DA RIFA</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Comunidade Santa Brígida da Suécia e Santa Rosa de Lima</p>
+    <p class="rodape__pequeno">Os dados ficam salvos neste navegador, neste computador ou celular.</p>
+  </footer>
+
+  <!-- Janela de confirmação -->
+  <dialog id="dlgConfirma" class="dialogo">
+    <form method="dialog">
+      <h3 id="dlgTitulo"></h3>
+      <p id="dlgTexto"></p>
+      <div id="dlgPalavraBox" class="dialogo__palavra" hidden>
+        <label for="dlgPalavra" id="dlgPalavraRotulo"></label>
+        <input type="text" id="dlgPalavra" autocomplete="off">
+      </div>
+      <div class="dialogo__acoes">
+        <button type="submit" value="cancelar" class="btn btn--contorno" id="dlgCancelar">Cancelar</button>
+        <button type="submit" value="ok" class="btn btn--primario" id="dlgOk">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
